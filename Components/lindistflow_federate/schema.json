@@ -1,41 +1,40 @@
 {
   "$defs": {
     "ControlType": {
-      "description": "Enum for different types of DER control modes.",
-      "enum": [
-        1,
-        2
-      ],
-      "title": "ControlType",
-      "type": "integer"
+      "title": "Control Type (Watt or VAR)",
+      "description": "DER setpoint type sent back to the feeder",
+      "oneOf": [
+        { "const": 1, "title": "Watt: maximize DER real power" },
+        { "const": 2, "title": "VAR: reactive power for voltage regulation" }
+      ]
     }
   },
   "description": "Static configuration parameters defining schema.",
   "properties": {
     "name": {
       "title": "Name",
+      "description": "Unique identifier for the federate",
       "type": "string"
     },
     "deltat": {
       "default": 0.1,
       "minimum": 0.0,
-      "title": "Time Step (s)",
+      "title": "Minimum Time Resolution",
+      "description": "Simulation time resolution",
       "type": "number"
     },
     "control_type": {
       "$ref": "#/$defs/ControlType",
-      "default": 1,
-      "title": "Control Type (Watt or VAR)"
+      "default": 1
     },
     "pf_flag": {
       "default": true,
       "title": "Run Relaxed Power Flow",
+      "description": "Widen voltage limits from 0.95-1.05 to 0.1-1.5 instead of only as a fallback",
       "type": "boolean"
     }
   },
-  "required": [
-    "name"
-  ],
+  "required": ["name"],
   "title": "LinDistFlowConfig",
   "type": "object"
 }

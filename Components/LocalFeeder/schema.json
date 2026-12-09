@@ -3,77 +3,93 @@
   "properties": {
     "name": {
       "title": "Name",
+      "description": "Unique identifier for the federate",
       "type": "string"
     },
     "use_smartds": {
       "default": false,
-      "title": "Use Smartds",
+      "title": "Use SMART-DS",
+      "description": "Download from SMART-DS instead of OEDI-SI",
       "type": "boolean"
     },
     "user_uploads_model": {
       "default": false,
       "title": "User Uploads Model",
+      "description": "Use uploaded OpenDSS file",
       "type": "boolean"
     },
     "profile_location": {
       "default": "gadal_ieee123/profiles",
       "title": "Profile Location",
+      "description": "Path to Load and PV profiles",
       "type": "string"
     },
     "opendss_location": {
       "default": "gadal_ieee123/qsts",
-      "title": "Opendss Location",
+      "title": "OpenDSS Location",
+      "description": "Path to OpenDSS directory",
       "type": "string"
     },
     "existing_feeder_file": {
       "type": "string",
-      "title": "Existing Feeder File"
+      "title": "Existing Feeder File",
+      "description": "Path to Cached/Downloaded Feeder File"
     },
     "sensor_location": {
+      "default": "gadal_ieee123/sensors.json",
       "type": "string",
-      "title": "Sensor Location"
+      "title": "Sensor Location",
+      "description": "Path to Sensor Location JSON"
     },
     "start_date": {
       "default": "2017-01-01 00:00:00",
       "title": "Start Date",
-      "type": "string"
+      "type": "string",
+      "description": "Date assigned to all output, hour used for simulation start"
     },
     "number_of_timesteps": {
       "default": 1,
       "title": "Number Of Timesteps",
-      "type": "integer"
+      "type": "integer",
+      "description": "Number of timesteps run in simulation"
     },
     "run_freq_sec": {
       "default": 900,
-      "title": "Run Freq Sec",
+      "title": "Timestep (s)",
+      "description": "Number of seconds stepped per simulation timestep in OpenDSS",
       "type": "number",
       "minimum": 0
     },
     "start_time_index": {
       "default": 0,
       "title": "Start Time Index",
+      "description": "Currently unused",
       "type": "integer"
     },
     "topology_output": {
       "default": "topology.json",
       "title": "Topology Output",
+      "description": "Path to save topology data (admittance, base voltages, etc.)",
       "type": "string"
     },
     "use_sparse_admittance": {
       "default": false,
       "title": "Use Sparse Admittance",
+      "description": "Send sparse admittance instead of dense admittance",
       "type": "boolean"
     },
     "tap_setting": {
       "type": "integer",
-      "title": "Tap Setting"
+      "title": "Tap Setting",
+      "description": "Globally applied tap setting"
     },
     "open_lines": {
       "items": {
         "type": "string"
       },
       "type": "array",
-      "title": "Open Lines"
+      "title": "Open Lines",
+      "description": "Lines to open (disable) during simulation"
     }
   },
   "required": [
