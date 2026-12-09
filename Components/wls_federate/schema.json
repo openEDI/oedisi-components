@@ -1,26 +1,28 @@
 {
   "$defs": {
     "AlgorithmParameters": {
-      "description": "Parameters for the state estimation algorithm.",
       "properties": {
         "tol": {
           "default": 5e-7,
-          "title": "Tol",
+          "title": "Tolerance",
+          "description": "Tolerance for stopping inner iterations",
           "type": "number"
         },
         "base_power": {
           "type": "number",
           "default": 100.0,
-          "title": "Base Power"
+          "title": "Base Power",
+          "description": "Internal base power"
         }
       },
-      "title": "AlgorithmParameters",
+      "title": "Algorithm Parameters",
       "type": "object"
     }
   },
   "properties": {
     "name": {
       "title": "Name",
+      "description": "Unique identifier for the federate",
       "type": "string"
     },
     "algorithm_parameters": {

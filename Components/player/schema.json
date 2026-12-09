@@ -3,22 +3,53 @@
   "properties": {
     "name": {
       "title": "Name",
+      "description": "Unique identifier for the federate",
       "type": "string"
     },
     "filename": {
       "title": "Filename",
+      "description": "Path to input data",
       "type": "string"
     },
     "data_type": {
       "title": "Data Type",
-      "type": "string"
+      "description": "Exchange type sent (MeasurementArray, BusArray, etc.)",
+      "type": "string",
+      "enum": [
+        "MeasurementArray",
+        "BusArray",
+        "EquipmentArray",
+        "EquipmentNodeArray",
+        "VoltagesMagnitude",
+        "VoltagesAngle",
+        "VoltagesReal",
+        "VoltagesImaginary",
+        "CurrentsMagnitude",
+        "CurrentsAngle",
+        "CurrentsReal",
+        "CurrentsImaginary",
+        "ImpedanceMagnitude",
+        "ImpedanceAngle",
+        "ImpedanceReal",
+        "ImpedanceImaginary",
+        "PowersMagnitude",
+        "PowersAngle",
+        "PowersReal",
+        "PowersImaginary",
+        "SolarIrradiances",
+        "Temperatures",
+        "WindSpeeds",
+        "StatesOfCharge"
+      ]
     },
     "number_of_timesteps": {
       "title": "Number Of Timesteps",
+      "description": "Number of rows of input data to send",
       "type": "integer"
     },
     "start_time_index": {
       "title": "Start Time Index",
+      "description": "Start row of input data (zero-indexed)",
       "type": "integer"
     }
   },
