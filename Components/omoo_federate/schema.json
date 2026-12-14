@@ -4,58 +4,80 @@
   "properties": {
     "name": {
       "title": "Name",
+      "description": "Unique identifier for the federate",
       "type": "string"
     },
     "algorithm_parameters": {
       "title": "Algorithm Parameters",
       "type": "object",
+      "default": {
+        "Vmax": 1.05,
+        "Vmin_act": 0.95,
+        "Vmin": 0.95,
+        "alpha": 0.5,
+        "epsilon": 1e-8,
+        "nu": 0.016,
+        "ratio_t_k": 1000,
+        "units": "PER_UNIT",
+        "base_power": 100.0
+      },
+      "required": ["base_power"],
       "properties": {
         "Vmax": {
-          "title": "Vmax",
+          "title": "Voltage Maximum",
+          "description": "Upper bound of voltage magnitude during optimization",
           "type": "number",
           "default": 1.05
         },
         "Vmin_act": {
-          "title": "Vmin (active)",
+          "title": "Voltage Minimum Activation Threshold",
+          "description": "Lower bound voltage magnitude to activate controls (should be lower than Vmin)",
           "type": "number",
           "default": 0.95
         },
         "Vmin": {
-          "title": "Vmin",
+          "title": "Voltage Minimum",
+          "description": "Lower bound of voltage magnitude during optimization",
           "type": "number",
           "default": 0.95
         },
         "alpha": {
           "title": "Alpha",
+          "description": "Gradient step-size",
           "type": "number",
           "default": 0.5
         },
         "epsilon": {
           "title": "Epsilon",
+          "description": "Voltage constraint penalty damping",
           "type": "number",
           "default": 1e-8,
           "minimum": 0
         },
         "nu": {
           "title": "Nu",
+          "description": "Currently unused",
           "type": "number",
           "default": 0.016,
           "minimum": 0
         },
         "ratio_t_k": {
           "title": "Ratio t/k",
+          "description": "Number of inner optimization steps per control signal",
           "type": "integer",
           "default": 1000,
           "minimum": 1
         },
         "units": {
           "title": "Units",
+          "description": "Unit setting for voltage inputs",
           "type": "string",
           "enum": ["SI", "PER_UNIT"],
           "default": "PER_UNIT"
         },
         "base_power": {
           "title": "Base Power",
+          "description": "Internal base power",
           "type": "number",
           "default": 100.0
         }

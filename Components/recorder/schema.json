@@ -2,19 +2,22 @@
   "properties": {
     "name": {
       "title": "Name",
+      "description": "Unique identifier for the federate",
       "type": "string"
     },
     "csv_filename": {
-      "title": "Csv Path",
+      "title": "CSV Path",
+      "description": "Path used for .csv",
       "type": "string"
     },
     "feather_filename": {
       "title": "Feather Path",
+      "description": "Path used for .feather",
       "type": "string"
     },
     "time_delta": {
-      "title": "Time Delta",
-      "description": "HELICS time resolution. Default 0.01.",
+      "title": "Minimum Time Resolution",
+      "description": "Simulation time resolution. Default 0.01.",
       "type": "number",
       "default": 0.01
     }
